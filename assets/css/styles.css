@@ -252,7 +252,7 @@ button:focus-visible {
 
 .hero-grid {
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 2.5rem;
     align-items: center;
 }
@@ -388,7 +388,7 @@ button:focus-visible {
 
 .pos-body {
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 0.9rem;
 }
 
@@ -562,7 +562,7 @@ button:focus-visible {
 /* Features */
 .features-grid {
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 1.25rem;
 }
 
@@ -672,7 +672,7 @@ button:focus-visible {
 
 .pricing-grid {
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 1.5rem;
     align-items: stretch;
 }
@@ -768,7 +768,7 @@ button:focus-visible {
 /* Contact */
 .contact-grid {
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 2.25rem;
     align-items: start;
 }
