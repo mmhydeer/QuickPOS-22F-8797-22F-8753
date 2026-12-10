@@ -1,0 +1,44 @@
+name: QuickPOS CI
+
+on:
+  push:
+    branches:
+      - main
+      - 'feature/**'
+      - 'bugfix/**'
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  php-checks:
+    name: PHP Syntax Lint & Contact Validation Tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: mbstring
+          tools: composer:v2
+
+      - name: Run PHP syntax lint across all PHP files
+        run: |
+          set -euo pipefail
+          mapfile -t php_files < <(find . -type f -name '*.php' -not -path './vendor/*')
+          if [ "${#php_files[@]}" -eq 0 ]; then
+            echo "No PHP files found."
+            exit 1
+          fi
+          for file in "${php_files[@]}"; do
+            echo "Linting $file"
+            php -l "$file"
+          done
+
+      - name: Run automated contact-form tests
+        run: php tests/ContactValidationTest.php
+
