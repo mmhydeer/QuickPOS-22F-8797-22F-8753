@@ -24,7 +24,7 @@ function normalizeContactInput(array $input): array
     return [
         'name' => trim((string) ($input['name'] ?? '')),
         'email' => trim((string) ($input['email'] ?? '')),
-        'message' => (string) ($input['message'] ?? ''),
+        'message' => trim((string) ($input['message'] ?? '')),
         'plan' => trim((string) ($input['plan'] ?? '')),
     ];
 }
