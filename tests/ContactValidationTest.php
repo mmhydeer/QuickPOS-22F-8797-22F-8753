@@ -41,11 +41,11 @@ $resInvalidEmail = validateContactInput([
 assertTrue($resInvalidEmail['valid'] === false, 'Invalid email is rejected');
 assertTrue(isset($resInvalidEmail['errors']['email']), 'Invalid email produces email error message');
 
-// Test 3: Empty Message must fail validation
+// Test 3: Empty or whitespace-only Message (>= 10 spaces) must fail validation
 $resEmptyMessage = validateContactInput([
     'name' => 'Muhammad Mustafa',
     'email' => 'mustafa@example.com',
-    'message' => '   ',
+    'message' => '            ',
 ]);
 assertTrue($resEmptyMessage['valid'] === false, 'Empty or whitespace-only message is rejected');
 assertTrue(isset($resEmptyMessage['errors']['message']), 'Empty message produces message error message');
